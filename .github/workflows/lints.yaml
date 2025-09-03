@@ -1,22 +1,11 @@
 name: Lint
 
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - ci/*
-      - feat/*
-      - feature/*
-      - hotfix/*
-      - release/*
-
-  pull_request:
+on: push
 
 jobs:
   format:
     name: Lint format
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -65,7 +54,7 @@ jobs:
 
   commit:
     name: Lint commit
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,7 +65,7 @@ jobs:
 
   codespell:
     name: Codespell
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 

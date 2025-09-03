@@ -1,21 +1,6 @@
 name: Container
 
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - release/*
-      - ci/*
-    tags:
-      - v*
-  pull_request:
-    paths:
-      - "dev-support/containers/alpine/Containerfile"
-      - "dev-support/containers/docker-bake.hcl"
-      - Cargo.lock
-      - Cargo.toml
-
+on: push
 env:
   CI: 1
   REGISTRY: ghcr.io
@@ -29,7 +14,7 @@ jobs:
   image:
     if: ${{ github.actor != 'dependabot[bot]' }}
     name: Build and publish images
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:

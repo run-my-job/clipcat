@@ -1,27 +1,6 @@
 name: Rust
 
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - ci/*
-      - feat/*
-      - feature/*
-      - fix/*
-      - hotfix/*
-      - release/*
-
-  pull_request:
-    paths:
-      - "**/src/**"
-      - ".github/**"
-      - Cargo.lock
-      - Cargo.toml
-      - deny.toml
-      - rust-toolchain.toml
-      - rustfmt.toml
-
+on: push
 env:
   CARGO_TERM_COLOR: always
   SCCACHE_GHA_ENABLED: true
@@ -34,7 +13,7 @@ concurrency:
 jobs:
   rustfmt:
     name: Check Rust format
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +32,7 @@ jobs:
 
   clippy:
     name: Clippy
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs:
       - rustfmt
     steps:
@@ -76,7 +55,8 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             ./target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('flake.lock', '**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('flake.lock', 
+            '**/Cargo.lock') }}
 
       - name: Run sccache-cache
         uses: mozilla-actions/sccache-action@v0.0.9
@@ -91,7 +71,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs:
       - clippy
 
@@ -122,7 +102,8 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             ./target/
-          key: ${{ runner.os }}-cargo-${{ matrix.mode }}-${{ hashFiles('flake.lock', '**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ matrix.mode }}-${{ 
+            hashFiles('flake.lock', '**/Cargo.lock') }}
 
       - name: Run sccache-cache
         uses: mozilla-actions/sccache-action@v0.0.9
@@ -139,7 +120,7 @@ jobs:
 
   doc:
     name: Doc
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs:
       - clippy
 
@@ -165,7 +146,8 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             ./target/
-          key: ${{ runner.os }}-cargo-${{ hashFiles('flake.lock', '**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('flake.lock', 
+            '**/Cargo.lock') }}
 
       - name: Run sccache-cache
         uses: mozilla-actions/sccache-action@v0.0.9
